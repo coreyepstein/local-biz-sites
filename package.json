@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate": "npx tsx scripts/validate-config.ts",
+    "find-businesses": "npx tsx scripts/find-businesses.ts"
   },
   "dependencies": {
     "next": "16.1.6",

@@ -41,12 +41,23 @@ See `src/config/business.ts` for the full TypeScript interface. Key fields:
 
 ### Examples
 
-Pre-built configs in `examples/` for common business types:
+Pre-built configs in `examples/` for 5 common business types:
 - `restaurant.ts` — Farm-to-table restaurant (warm theme)
 - `contractor.ts` — Roofing company (modern theme)
 - `salon.ts` — Hair studio (warm theme)
+- `dentist.ts` — Family dental practice (clean theme)
+- `law-office.ts` — Law firm (modern theme)
 
 To use: copy the `config` export into `src/config/site.ts`.
+
+### Validation
+
+Run the validator before building to check config completeness:
+
+```bash
+npm run validate                         # validates src/config/site.ts
+npx tsx scripts/validate-config.ts examples/salon.ts  # validates specific config
+```
 
 ## Deploy
 
@@ -59,14 +70,34 @@ Each site gets its own Vercel project. Free tier supports up to 100 projects.
 
 ## For HQ Workers
 
-When building a spec site for a business:
+Use the `site-builder` worker (`/run site-builder build-site`) or follow this manual process:
 
-1. Clone this template to a new directory
-2. Research the business (Google Maps, Yelp, website if any)
+1. Copy this template to a new directory
+2. Research the business (Google Maps, Yelp, social media)
 3. Fill in `src/config/site.ts` with real business data
-4. Run `npm run build` to verify
-5. Deploy with `npx vercel deploy`
-6. Record the live URL for outreach
+4. Run `npm run validate` to check completeness
+5. Run `npm run build` to verify
+6. Deploy with `npx vercel deploy`
+7. Record the live URL for outreach
+
+## Outreach
+
+Email templates for pitching spec sites to business owners are in `outreach/`:
+- `01-initial-pitch.md` — First contact with live demo link
+- `02-follow-up.md` — 5-7 day follow-up
+- `03-site-is-live.md` — Notification when site is deployed
+
+Pricing: $500 one-time setup + $50/month hosting.
+
+## Finding Businesses
+
+The `scripts/find-businesses.ts` script finds local businesses without websites using Google Maps API:
+
+```bash
+GOOGLE_MAPS_API_KEY=xxx npm run find-businesses -- --category "dentist" --city "Denver, CO"
+```
+
+Results are saved to `scripts/results/` as JSON files sorted by rating.
 
 ## Stack
 

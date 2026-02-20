@@ -82,6 +82,17 @@ export function Footer({
           <p>
             &copy; {year} {config.name}. All rights reserved.
           </p>
+          <p className="mt-2 text-gray-600">
+            Website by{" "}
+            <a
+              href="https://keptwork.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gray-400 transition-colors"
+            >
+              Kept Work
+            </a>
+          </p>
         </div>
       </div>
     </footer>
